@@ -18,7 +18,7 @@ A PyTorch implementation on Non-negative Matrix Factorization.
 Installation
 ^^^^^^^^^^^^^
 
-This package is published on PyPI::
+NMF-Torch supports Python 3.11 through 3.15 and is published on PyPI::
 
 	pip install nmf-torch
 

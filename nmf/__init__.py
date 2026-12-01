@@ -1,3 +1,4 @@
+from importlib.metadata import PackageNotFoundError, version
 
 #from ._nmf_batch_mu import NMFBatchMU
 #from ._nmf_batch_hals import NMFBatchHALS
@@ -14,11 +15,6 @@ from .nmf import run_nmf, integrative_nmf
 #from ._inmf_online_mu import INMFOnlineMU
 #from ._inmf_online_hals import INMFOnlineHALS
 #from ._inmf_online_nnls_bpp import INMFOnlineNnlsBpp
-
-try:
-    from importlib.metadata import version, PackageNotFoundError
-except ImportError:  # < Python 3.8: Use backport module
-    from importlib_metadata import version, PackageNotFoundError
 
 try:
     __version__ = version('nmf-torch')

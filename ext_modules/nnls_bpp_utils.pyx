@@ -140,7 +140,8 @@ cpdef _nnls_bpp(array_type[:, :] CTC, array_type[:, :] CTB, array_type[:, :] X, 
                 for i in range(fvsize):
                     for j in range(fvsize):
                         CTC_L[i, j] = CTC[Fvec[i], Fvec[j]]
-                L_tensor = torch.cholesky(CTC_L_tensor[0:fvsize, 0:fvsize]) if device_type == 'cpu' else torch.cholesky(CTC_L_tensor[0:fvsize, 0:fvsize].cuda())
+                CTC_submatrix = CTC_L_tensor[0:fvsize, 0:fvsize]
+                L_tensor = torch.linalg.cholesky(CTC_submatrix if device_type == 'cpu' else CTC_submatrix.cuda())
                 # CTB_L = CTB[Fvec, Ii]
                 for i in range(fvsize):
                     for j in range(uqsize):

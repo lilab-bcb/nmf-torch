@@ -7,3 +7,4 @@ nmf/cylib/*.so
 __pycache__/
 build/
 *.egg-info/
+.DS_Store
